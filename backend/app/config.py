@@ -4,7 +4,6 @@ from pathlib import Path
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
 
-# config.py -> app/ -> backend/ -> autopassport/ (where .env lives)
 ENV_PATH = Path(__file__).resolve().parents[2] / ".env"
 load_dotenv(ENV_PATH)
 
@@ -26,7 +25,6 @@ COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").strip().lower() == "true"
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "20"))
 JWT_ALGORITHM = "HS256"
 
-# Fail at startup, not on the first request, if the Fernet key is malformed.
 try:
     Fernet(FERNET_KEY)
 except Exception as exc:
