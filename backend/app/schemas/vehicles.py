@@ -1,4 +1,3 @@
-import re
 from datetime import datetime
 
 from pydantic import BaseModel, Field, field_validator
@@ -50,12 +49,7 @@ class VehicleCreate(BaseModel):
     @field_validator("vin")
     @classmethod
     def check_vin(cls, value: str):
-        vin = normalize_vin(value)
-        
-        if not VIN_PATTERN.match(vin):
-            raise ValueError("VIN must be exactly 17 alphanumeric characters and cannot contain I, O, or Q")
-            
-        return vin
+        return _validate_vin(value)
     
 class VehicleUpdate(BaseModel):
     make: str | None = Field(default=None, min_length=1, max_length=50)
