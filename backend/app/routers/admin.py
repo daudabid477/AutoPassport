@@ -87,6 +87,32 @@ def admin_create_log(vehicle_id: int,payload: LogCreate,db: Session = Depends(ge
 
     return ok(serialize_log(log))
 
+@router.patch("/admin/logs/{log_id}")
+def admin_update_log(
+    log_id: int,
+    payload: LogUpdate,
+    db: Session = Depends(get_db),
+    current_admin: User = Depends(require_admin),
+):
+    log = db.get(ServiceLog, log_id)
+    if log is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Service log not found")
+
+    updates = payload.model_dump(exclude_unset=True)
+    
+    if not updates:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "No fields provided to update")
+
+    for field, value in updates.items():
+        
+        if field != "description" and value is None:
+            raise HTTPException(status.HTTP_400_BAD_REQUEST, f"{field} cannot be null")
+        setattr(log, field, value)
+
+    db.commit()
+    db.refresh(log)
+    return ok(serialize_log(log))
+
 @router.delete("/admin/logs/{log_id}")
 def admin_delete_log(log_id: int,db: Session = Depends(get_db),current_admin: User = Depends(require_admin),):
     
