@@ -1,3 +1,5 @@
+import logging
+import socket
 import socket
 
 from fastapi import APIRouter, Depends, Request
@@ -9,7 +11,7 @@ from app.database import get_db
 from app.schemas.common import ok
 
 router = APIRouter()
-
+logger = logging.getLogger("uvicorn.error")
 
 @router.get("/health")
 def health(db: Session = Depends(get_db)):
@@ -29,10 +31,13 @@ def health(db: Session = Depends(get_db)):
 @router.get("/whoami")
 def whoami(request: Request):
     client_ip = request.client.host if request.client else "unknown"
+    real_ip = request.headers.get("x-real-ip")
     # ::1 is IPv6 localhost, so it must count as local too.
     connection = "local" if client_ip in ("127.0.0.1", "::1", SERVER_IP) else "remote"
+    logger.info("whoami client=%s x-real-ip=%s", client_ip, real_ip)
     return ok({
         "client_ip": client_ip,
+        "x_real_ip": real_ip,
         "server_ip": SERVER_IP,
         "connection": connection,
     })
