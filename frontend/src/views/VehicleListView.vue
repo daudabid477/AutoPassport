@@ -70,54 +70,59 @@ onMounted(loadVehicles)
 </script>
 
 <template>
-  <div style="display:flex;align-items:center;gap:1rem">
+  <div class="page-header">
     <h2>My Vehicles</h2>
-    <RouterLink to="/vehicles/new">+ Add vehicle</RouterLink>
+    <RouterLink class="btn" to="/vehicles/new">+ Add Vehicle</RouterLink>
   </div>
 
-  <p v-if="error" style="color:#b00020">{{ error }}</p>
-  <p v-if="loading">Loading vehicles...</p>
-  <p v-else-if="vehicles.length === 0">
-    No vehicles yet. <RouterLink to="/vehicles/new">Add your first vehicle</RouterLink>.
-  </p>
+  <p v-if="error" class="alert alert-error">{{ error }}</p>
+  <p v-if="loading" class="muted">Loading vehicles...</p>
 
-  <table v-else border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:900px">
-    <thead>
-      <tr>
-        <th>Make</th>
-        <th>Model</th>
-        <th>Year</th>
-        <th>Plate</th>
-        <th>VIN</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="v in vehicles" :key="v.id">
-        <template v-if="editingId === v.id">
-          <td><input v-model="editForm.make" style="width:100px" /></td>
-          <td><input v-model="editForm.model" style="width:100px" /></td>
-          <td><input v-model.number="editForm.year" type="number" style="width:70px" /></td>
-          <td><input v-model="editForm.plate_number" style="width:110px" /></td>
-          <td><code>{{ v.vin }}</code></td>
-          <td style="display:flex;gap:.5rem">
-            <button @click="saveEdit(v.id)" :disabled="saving">Save</button>
-            <button @click="cancelEdit" :disabled="saving">Cancel</button>
-          </td>
-        </template>
-        <template v-else>
-          <td>{{ v.make }}</td>
-          <td>{{ v.model }}</td>
-          <td>{{ v.year }}</td>
-          <td>{{ v.plate_number }}</td>
-          <td><code>{{ v.vin }}</code></td>
-          <td style="display:flex;gap:.5rem">
-            <RouterLink :to="`/vehicles/${v.id}`">History</RouterLink>
-            <button @click="startEdit(v)">Edit</button>
-            <button @click="removeVehicle(v)">Delete</button>
-          </td>
-        </template>
-      </tr>
-    </tbody>
-  </table>
+  <section v-else-if="vehicles.length === 0" class="card">
+    <p class="muted" style="margin:0">
+      No vehicles yet. <RouterLink to="/vehicles/new">Add your first vehicle</RouterLink>.
+    </p>
+  </section>
+
+  <div v-else class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Make</th>
+          <th>Model</th>
+          <th>Year</th>
+          <th>Plate</th>
+          <th>VIN</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="v in vehicles" :key="v.id">
+          <template v-if="editingId === v.id">
+            <td><input class="inline-input" v-model="editForm.make" /></td>
+            <td><input class="inline-input" v-model="editForm.model" /></td>
+            <td><input class="inline-input" v-model.number="editForm.year" type="number" style="width:80px" /></td>
+            <td><input class="inline-input" v-model="editForm.plate_number" /></td>
+            <td><code class="vin">{{ v.vin }}</code></td>
+            <td class="actions">
+              <button class="btn-sm" @click="saveEdit(v.id)" :disabled="saving">Save</button>
+              <button class="btn-secondary btn-sm" @click="cancelEdit" :disabled="saving">Cancel</button>
+            </td>
+          </template>
+          <template v-else>
+            <td>{{ v.make }}</td>
+            <td>{{ v.model }}</td>
+            <td>{{ v.year }}</td>
+            <td><strong>{{ v.plate_number }}</strong></td>
+            <td><code class="vin">{{ v.vin }}</code></td>
+            <td class="actions">
+              <RouterLink class="btn btn-secondary btn-sm" :to="`/vehicles/${v.id}`">History</RouterLink>
+              <button class="btn-secondary btn-sm" @click="startEdit(v)">Edit</button>
+              <button class="btn-danger btn-sm" @click="removeVehicle(v)">Delete</button>
+            </td>
+          </template>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </template>

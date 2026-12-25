@@ -36,16 +36,32 @@ async function submit() {
 </script>
 
 <template>
-  <h2>Add Vehicle</h2>
-  <form @submit.prevent="submit" style="display:grid;gap:.75rem;max-width:360px">
-    <input v-model="make" placeholder="Make (e.g. Honda)" required />
-    <input v-model="model" placeholder="Model (e.g. Civic)" required />
-    <input v-model.number="year" type="number" min="1950" :max="new Date().getFullYear() + 1" placeholder="Year" required />
-    <input v-model="plateNumber" placeholder="Plate number (e.g. LEA-2022)" required />
-    <input v-model="vin" placeholder="VIN (17 chars, no I/O/Q)" maxlength="17" required />
-    <button :disabled="busy">{{ busy ? 'Saving...' : 'Add vehicle' }}</button>
-    <p v-if="error" style="color:#b00020">{{ error }}</p>
-  </form>
-  <p><RouterLink to="/vehicles">Back to my vehicles</RouterLink></p>
+  <section class="card card-sm">
+    <h2>Add Vehicle</h2>
+    <form @submit.prevent="submit" class="form-grid">
+      <label class="field">
+        Make
+        <input v-model="make" placeholder="e.g. Honda" required />
+      </label>
+      <label class="field">
+        Model
+        <input v-model="model" placeholder="e.g. Civic" required />
+      </label>
+      <label class="field">
+        Year
+        <input v-model.number="year" type="number" min="1950" :max="new Date().getFullYear() + 1" required />
+      </label>
+      <label class="field">
+        Plate Number
+        <input v-model="plateNumber" placeholder="e.g. LEA-2022" required />
+      </label>
+      <label class="field">
+        VIN (17 characters, no I/O/Q)
+        <input v-model="vin" placeholder="e.g. 1HGCM82633A004352" maxlength="17" required />
+      </label>
+      <button :disabled="busy">{{ busy ? 'Saving...' : 'Add Vehicle' }}</button>
+      <p v-if="error" class="alert alert-error">{{ error }}</p>
+    </form>
+    <p class="card-footer"><RouterLink to="/vehicles">← Back to my vehicles</RouterLink></p>
+  </section>
 </template>
-

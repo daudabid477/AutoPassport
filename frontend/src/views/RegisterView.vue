@@ -23,14 +23,28 @@ async function submit() {
 </script>
 
 <template>
-  <h2>Register</h2>
-  <form @submit.prevent="submit" style="display:grid;gap:.75rem;max-width:320px">
-    <input v-model="form.full_name" placeholder="Full name" required />
-    <input v-model="form.email" type="email" placeholder="Email" required />
-    <input v-model="form.password" type="password" placeholder="Password (8+ characters)" required />
-    <input v-model="form.phone" placeholder="Phone, e.g. 03001234567" required />
-    <button :disabled="busy">{{ busy ? 'Creating...' : 'Register' }}</button>
-    <p v-if="error" style="color:#b00020">{{ error }}</p>
-  </form>
-  <p>Already registered? <RouterLink to="/login">Login</RouterLink></p>
+  <section class="card card-sm">
+    <h2>Create Account</h2>
+    <form @submit.prevent="submit" class="form-grid">
+      <label class="field">
+        Full Name
+        <input v-model="form.full_name" placeholder="Ali Khan" required />
+      </label>
+      <label class="field">
+        Email
+        <input v-model="form.email" type="email" placeholder="you@example.com" required />
+      </label>
+      <label class="field">
+        Password
+        <input v-model="form.password" type="password" placeholder="8+ characters" required />
+      </label>
+      <label class="field">
+        Phone
+        <input v-model="form.phone" placeholder="03001234567" required />
+      </label>
+      <button :disabled="busy">{{ busy ? 'Creating...' : 'Register' }}</button>
+      <p v-if="error" class="alert alert-error">{{ error }}</p>
+    </form>
+    <p class="card-footer">Already registered? <RouterLink to="/login">Login</RouterLink></p>
+  </section>
 </template>

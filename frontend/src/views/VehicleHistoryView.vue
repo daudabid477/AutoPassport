@@ -31,40 +31,47 @@ onMounted(loadHistory)
 </script>
 
 <template>
-  <p><RouterLink to="/vehicles">← Back to my vehicles</RouterLink></p>
+  <p style="margin-top:0"><RouterLink to="/vehicles">← Back to my vehicles</RouterLink></p>
 
-  <p v-if="loading">Loading service history...</p>
-  <p v-else-if="error" style="color:#b00020">{{ error }}</p>
+  <p v-if="loading" class="muted">Loading service history...</p>
+  <p v-else-if="error" class="alert alert-error">{{ error }}</p>
 
   <template v-else-if="vehicle">
-    <h2>{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</h2>
-    <p>
-      <strong>Plate:</strong> {{ vehicle.plate_number }} &nbsp;|&nbsp;
-      <strong>VIN:</strong> <code>{{ vehicle.vin }}</code>
-    </p>
+    <section class="card">
+      <h2 style="margin-bottom:0.4rem">{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</h2>
+      <p class="muted" style="margin:0">
+        <strong>Plate:</strong> {{ vehicle.plate_number }} &nbsp;•&nbsp;
+        <strong>VIN:</strong> <code class="vin">{{ vehicle.vin }}</code>
+      </p>
+    </section>
 
-    <h3>Verified Service History (Read-Only)</h3>
-    <p v-if="logs.length === 0">No service logs recorded for this vehicle yet.</p>
+    <h3>Verified Service History <span class="muted">(Read-Only)</span></h3>
 
-    <table v-else border="1" cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:900px">
-      <thead>
-        <tr>
-          <th>Date</th>
-          <th>Service Type</th>
-          <th>Mileage (km)</th>
-          <th>Cost</th>
-          <th>Description</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="log in logs" :key="log.id">
-          <td>{{ log.service_date }}</td>
-          <td>{{ log.service_type }}</td>
-          <td>{{ log.mileage_km.toLocaleString() }}</td>
-          <td>{{ log.cost.toFixed(2) }}</td>
-          <td>{{ log.description || '—' }}</td>
-        </tr>
-      </tbody>
-    </table>
+    <section v-if="logs.length === 0" class="card">
+      <p class="muted" style="margin:0">No service logs recorded for this vehicle yet.</p>
+    </section>
+
+    <div v-else class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Service Type</th>
+            <th>Mileage (km)</th>
+            <th>Cost</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="log in logs" :key="log.id">
+            <td>{{ log.service_date }}</td>
+            <td><span class="badge">{{ log.service_type }}</span></td>
+            <td>{{ log.mileage_km.toLocaleString() }}</td>
+            <td>{{ log.cost.toFixed(2) }}</td>
+            <td>{{ log.description || '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </template>
 </template>

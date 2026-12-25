@@ -10,20 +10,27 @@ async function onLogout() {
 </script>
 
 <template>
-  <nav style="display:flex;gap:1rem;padding:1rem;border-bottom:1px solid #ccc">
-    <strong>AutoPassport</strong>
+  <nav class="navbar">
+    <span class="brand">AutoPassport</span>
     <template v-if="auth.user">
-      <RouterLink to="/vehicles">My vehicles</RouterLink>
-      <RouterLink to="/vehicles/new">Add vehicle</RouterLink>
-      <RouterLink v-if="auth.user.role === 'admin'" to="/admin/logs">Admin</RouterLink>
-      <RouterLink to="/change-password">Change password</RouterLink>
-      <span style="margin-left:auto">{{ auth.user.full_name }} ({{ auth.user.role }})</span>
-      <button @click="onLogout">Logout</button>
+      <RouterLink class="nav-link" to="/vehicles">My Vehicles</RouterLink>
+      <RouterLink class="nav-link" to="/vehicles/new">Add Vehicle</RouterLink>
+      <RouterLink v-if="auth.user.role === 'admin'" class="nav-link" to="/admin/logs">Admin</RouterLink>
+      <RouterLink class="nav-link" to="/change-password">Change Password</RouterLink>
+      <div class="nav-right">
+        <span class="user-label">
+          {{ auth.user.full_name }}
+          <span :class="['badge', auth.user.role === 'admin' ? 'badge-admin' : 'badge-user']">
+            {{ auth.user.role }}
+          </span>
+        </span>
+        <button class="btn-secondary btn-sm" @click="onLogout">Logout</button>
+      </div>
     </template>
     <template v-else>
-      <RouterLink to="/login">Login</RouterLink>
-      <RouterLink to="/register">Register</RouterLink>
+      <RouterLink class="nav-link" to="/login">Login</RouterLink>
+      <RouterLink class="nav-link" to="/register">Register</RouterLink>
     </template>
   </nav>
-  <main style="padding:1rem"><RouterView /></main>
+  <main class="container"><RouterView /></main>
 </template>
