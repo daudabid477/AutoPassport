@@ -1,6 +1,6 @@
 # AutoPassport
 
-Verified vehicle maintenance log built for **Computer Networks Project 01 (ITU Lahore)** — Phase 1.
+Verified vehicle maintenance log built for **Computer Networks Project 01 (ITU Lahore)**
 
 Car owners can register cars and view service history. Only workshop admins can search cars by VIN and add, edit, or delete service logs.
 
