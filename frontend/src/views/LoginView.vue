@@ -26,12 +26,20 @@ async function submit() {
 </script>
 
 <template>
-  <h2>Login</h2>
-  <form @submit.prevent="submit" style="display:grid;gap:.75rem;max-width:320px">
-    <input v-model="email" type="email" placeholder="Email" required />
-    <input v-model="password" type="password" placeholder="Password" required />
-    <button :disabled="busy">{{ busy ? 'Signing in...' : 'Login' }}</button>
-    <p v-if="error" style="color:#b00020">{{ error }}</p>
-  </form>
-  <p>No account? <RouterLink to="/register">Register</RouterLink></p>
+  <section class="card card-sm">
+    <h2>Login</h2>
+    <form @submit.prevent="submit" class="form-grid">
+      <label class="field">
+        Email
+        <input v-model="email" type="email" placeholder="you@example.com" required />
+      </label>
+      <label class="field">
+        Password
+        <input v-model="password" type="password" placeholder="Enter your password" required />
+      </label>
+      <button :disabled="busy">{{ busy ? 'Signing in...' : 'Login' }}</button>
+      <p v-if="error" class="alert alert-error">{{ error }}</p>
+    </form>
+    <p class="card-footer">No account? <RouterLink to="/register">Register</RouterLink></p>
+  </section>
 </template>

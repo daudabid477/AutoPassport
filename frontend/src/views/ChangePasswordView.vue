@@ -29,12 +29,20 @@ async function submit() {
 </script>
 
 <template>
-  <h2>Change password</h2>
-  <form @submit.prevent="submit" style="display:grid;gap:.75rem;max-width:320px">
-    <input v-model="oldPassword" type="password" placeholder="Current password" required />
-    <input v-model="newPassword" type="password" placeholder="New password (8+ characters)" required />
-    <button :disabled="busy">{{ busy ? 'Saving...' : 'Change password' }}</button>
-    <p v-if="message" style="color:#0a7a2f">{{ message }}</p>
-    <p v-if="error" style="color:#b00020">{{ error }}</p>
-  </form>
+  <section class="card card-sm">
+    <h2>Change Password</h2>
+    <form @submit.prevent="submit" class="form-grid">
+      <label class="field">
+        Current Password
+        <input v-model="oldPassword" type="password" placeholder="Current password" required />
+      </label>
+      <label class="field">
+        New Password
+        <input v-model="newPassword" type="password" placeholder="8+ characters" required />
+      </label>
+      <button :disabled="busy">{{ busy ? 'Saving...' : 'Change Password' }}</button>
+      <p v-if="message" class="alert alert-success">{{ message }}</p>
+      <p v-if="error" class="alert alert-error">{{ error }}</p>
+    </form>
+  </section>
 </template>
